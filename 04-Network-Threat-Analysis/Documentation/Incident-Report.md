@@ -1,0 +1,229 @@
+
+# Network Security Incident Investigation Report
+
+## 1. Executive Summary
+
+An investigation of seven PCAPNG network captures identified suspicious activities originating from an internal host, 192.168.2.111.
+
+The investigation revealed a sequence of activities involving:
+
+- Network reconnaissance.
+- TCP port scanning.
+- Repeated FTP authentication attempts.
+- Successful unauthorized FTP authentication.
+- Directory enumeration and file downloads.
+
+The investigation confirmed unauthorized access to the FTP service hosted on 192.168.2.108.
+
+Three files were requested and downloaded. However, two files were empty at the time of capture. The available evidence does not establish that sensitive financial information was successfully exfiltrated.
+
+## 2. Investigation Scope and Methodology
+
+### Scope
+
+Seven network traffic capture files were examined using Wireshark.
+
+The investigation focused on:
+
+- Identifying suspicious communication patterns.
+- Examining ARP requests and host discovery.
+- Investigating TCP SYN scanning activity.
+- Analyzing FTP authentication attempts.
+- Verifying successful authentication.
+- Examining directory listing and file retrieval operations.
+
+### Methodology
+
+The investigation followed a structured network analysis process:
+
+1. Review protocol distribution and network conversations.
+2. Identify unusual traffic volumes and communication patterns.
+3. Examine ARP requests and identify discovered hosts.
+4. Investigate TCP connection attempts and scan responses.
+5. Analyze FTP authentication requests and server responses.
+6. Reconstruct the sequence of unauthorized access.
+7. Evaluate the observed file transfer activity.
+8. Formulate mitigation recommendations.
+
+## 3. Systems Identified
+
+| Role | IP Address | Investigation Findings |
+|---|---|---|
+| Suspicious source host | 192.168.2.111 | Origin of reconnaissance, scans and FTP attempts |
+| FTP target | 192.168.2.108 | Successful unauthorized FTP access |
+| Secondary target | 192.168.2.107 | Port scanning and unsuccessful FTP access |
+
+The source host was associated with MAC address 00:0c:29:d0:d8:a2.
+
+## 4. Technical Findings
+
+### 4.1 Network Reconnaissance – ARP Analysis
+
+Capture: file01.pcapng
+
+The analysis identified:
+
+- 507 ARP who-has requests.
+- Approximately 2.7 seconds of reconnaissance activity.
+- 10 active hosts discovered.
+- Sequential requests targeting the 192.168.2.0/24 subnet.
+
+The volume and sequential pattern of ARP requests were consistent with automated host discovery rather than ordinary network communication.
+
+**Assessment:** Suspicious network reconnaissance activity originating from 192.168.2.111.
+
+### 4.2 TCP Port Scanning
+
+Captures: file02.pcapng and file04.pcapng
+
+The source host performed TCP SYN scanning against two internal systems.
+
+**Target: 192.168.2.108**
+
+- Approximately 1,999 SYN packets.
+- Scanning duration: approximately 4.6 seconds.
+- Identified open ports:
+  - 21 – FTP
+  - 80 – HTTP
+  - 3389 – RDP
+
+**Target: 192.168.2.107**
+
+- Approximately 1,076 SYN packets.
+- Scanning duration: approximately 5.4 seconds.
+- Identified open ports:
+  - 80 – HTTP
+  - 135 – RPC
+  - 139 – NetBIOS
+  - 445 – SMB
+  - 3389 – RDP
+  - 5357 – Web Services for Devices
+
+**Assessment:** The high volume of sequential TCP SYN requests indicated automated port scanning activity.
+
+### 4.3 FTP Brute-Force Investigation
+
+Captures: file05.pcapng and file06.pcapng
+
+Two distinct FTP access attempts were identified.
+
+**Target 1: 192.168.2.107**
+
+- Approximately 720 connection attempts.
+- Duration: approximately 22 seconds.
+- FTP port 21 was closed.
+- Connection attempts were rejected with TCP RST responses.
+- No FTP session was established.
+
+**Result: Unsuccessful access attempt.**
+
+**Target 2: 192.168.2.108**
+
+- Approximately 180 username/password combinations.
+- Attempts occurred in less than 100 milliseconds.
+- Multiple parallel connections were observed.
+- One authentication attempt was accepted.
+- FTP response code 230 confirmed successful authentication.
+
+**Result: Successful unauthorized authentication.**
+
+### 4.4 Unauthorized Access and File Retrieval
+
+Capture: file07.pcapng
+
+Following successful FTP authentication, the source host established an authenticated session with 192.168.2.108.
+
+The investigation identified:
+
+- A successful FTP session.
+- A SYST command identifying the server as Windows_NT.
+- A LIST command revealing three files.
+- Three RETR commands requesting file downloads.
+
+The three files were:
+
+| File | Size | Observed Activity |
+|---|---:|---|
+| file.doc | 129 bytes | Downloaded |
+| Payment.txt.txt | 0 bytes | Downloaded |
+| Test.txt.txt | 0 bytes | Downloaded |
+
+The contents of file.doc included entries associated with a password dictionary.
+
+The other two files were empty at the time of capture.
+
+**Assessment:** Unauthorized FTP access and file retrieval were confirmed. Successful theft of financial information was not established by the available evidence.
+
+## 5. Incident Assessment
+
+The investigation established a sequence of suspicious activities originating from 192.168.2.111.
+
+The observed activity progressed through four principal stages:
+
+1. Internal network reconnaissance.
+2. TCP port scanning and service identification.
+3. FTP brute-force attempts against two systems.
+4. Successful FTP authentication and file retrieval from 192.168.2.108.
+
+The evidence demonstrates a successful unauthorized access incident involving the FTP service.
+
+The available captures do not establish the theft of financial information.
+
+## 6. Security Recommendations
+
+### 6.1 Detection and Monitoring
+
+- Deploy network monitoring and intrusion detection solutions.
+- Detect abnormal ARP request volumes.
+- Monitor sequential TCP SYN scanning activity.
+- Alert on repeated FTP authentication failures followed by successful authentication.
+- Centralize authentication and network security logs in a SIEM.
+
+### 6.2 Account Security
+
+- Disable unnecessary or shared accounts.
+- Enforce strong and unique passwords.
+- Implement account lockout policies.
+- Apply authentication rate limiting.
+- Monitor repeated authentication failures.
+
+### 6.3 Secure Network Services
+
+- Replace plaintext FTP with SFTP or FTPS.
+- Restrict unnecessary network services.
+- Apply firewall rules to sensitive ports.
+- Limit RDP and SMB access to authorized systems.
+
+### 6.4 Incident Response
+
+- Isolate the identified source and affected FTP server for investigation.
+- Reset potentially exposed credentials.
+- Review FTP server logs.
+- Verify the integrity of transferred files.
+- Investigate whether additional unauthorized access occurred.
+
+## 7. Skills Demonstrated
+
+- Network Traffic Analysis
+- Wireshark Investigation
+- ARP Reconnaissance Analysis
+- TCP SYN Scan Detection
+- FTP Protocol Analysis
+- Brute-Force Investigation
+- Incident Reconstruction
+- Evidence-Based Reporting
+- Security Recommendations
+
+## 8. Conclusion
+
+This investigation demonstrates the importance of network traffic monitoring and protocol-level analysis in identifying suspicious activities and investigating unauthorized access.
+
+By examining seven packet captures, the investigation reconstructed a sequence of reconnaissance, scanning, authentication attempts and unauthorized FTP access.
+
+The findings highlight the importance of secure authentication, network segmentation, centralized monitoring and timely incident response.
+
+---
+
+**Project Type:** Individual Academic Project  
+**Program:** Cybersecurity Analysis  
+**Analysis Tool:** Wireshark
