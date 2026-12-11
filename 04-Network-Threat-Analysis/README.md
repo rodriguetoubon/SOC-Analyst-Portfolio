@@ -1,107 +1,70 @@
 
 # Network Threat Analysis & Incident Investigation
 
-**Category:** Network Security | Threat Detection | Digital Forensics  
-**Tools:** Wireshark, TCP/IP, FTP, PCAPNG  
-**Project Type:** Individual Academic Project  
-**Program:** Cybersecurity Analysis – Algonquin College
+**Network Security | Digital Forensics | Threat Detection**
 
-## 1. Project Overview
+## Project Overview
 
-This project involved the investigation of seven network packet capture (PCAPNG) files to identify suspicious network activity, analyze potential attacks, determine whether unauthorized access was successful, and assess the impact on internal resources.
+An individual network security investigation involving seven PCAPNG files analyzed with Wireshark.
 
-The investigation focused on identifying an internal host responsible for suspicious network behavior and reconstructing the sequence of activities using Wireshark.
+The objective was to identify suspicious network activity, investigate potential attacks, determine whether unauthorized access occurred, and assess the observed impact.
 
-## 2. Investigation Objectives
+## Investigation Highlights
 
-- Identify suspicious network activities.
-- Detect network reconnaissance and port scanning.
-- Investigate repeated FTP authentication attempts.
-- Determine whether unauthorized access was successful.
-- Identify accessed and transferred files.
-- Develop security recommendations to prevent similar incidents.
+- Identified suspicious ARP reconnaissance activity.
+- Investigated TCP SYN port scanning.
+- Analyzed repeated FTP authentication attempts.
+- Confirmed successful unauthorized FTP authentication.
+- Investigated FTP directory listing and file retrieval.
+- Developed security recommendations.
 
-## 3. Tools and Technologies
+## Key Findings
 
-| Tool / Technology | Purpose |
+| Activity | Result |
 |---|---|
-| Wireshark | Network packet analysis |
-| PCAPNG | Network traffic evidence |
-| TCP/IP | Network communication analysis |
-| FTP | Authentication and file transfer investigation |
-| ARP | Host discovery analysis |
-| TCP SYN/ACK | Port scanning investigation |
+| ARP reconnaissance | 10 active hosts discovered |
+| TCP SYN scanning | Two internal targets identified |
+| FTP attack against .107 | Unsuccessful |
+| FTP attack against .108 | Successful authentication |
+| FTP file retrieval | Three downloads observed |
 
-## 4. Key Findings
+## Tools and Technologies
 
-### 4.1 Network Reconnaissance
+- Wireshark
+- PCAPNG
+- TCP/IP
+- ARP
+- FTP
+- TCP SYN Analysis
 
-The investigation identified 507 ARP requests originating from the suspicious host within approximately 2.7 seconds.
+## Technical Documentation
 
-Ten active hosts were identified through the reconnaissance activity.
+### Incident Investigation
 
-### 4.2 TCP Port Scanning
+- [Detailed Incident Report](Documentation/Incident-Report.md)
+- [Incident Timeline](Documentation/Incident-Timeline.md)
 
-Two internal hosts were subjected to TCP SYN scanning:
+### Wireshark Analysis
 
-- 192.168.2.108
-- 192.168.2.107
+- [Wireshark Display Filters](Wireshark/Display-Filters.md)
 
-The analysis identified several exposed services, including FTP, HTTP, RDP, SMB and RPC.
-
-### 4.3 FTP Brute-Force Investigation
-
-Two separate FTP attack attempts were identified.
-
-- Target 192.168.2.107: FTP access attempts failed because the FTP port was closed.
-- Target 192.168.2.108: An FTP authentication attempt succeeded, as confirmed by FTP response code 230.
-
-### 4.4 Unauthorized Access and File Transfers
-
-Following successful authentication, the investigation identified FTP directory listing and three file download operations.
-
-Two of the transferred files were empty at the time of capture.
-
-The evidence confirms unauthorized FTP access and file transfers, but does not establish that financial information was successfully stolen.
-
-## 5. Incident Timeline
-
-| Stage | Activity | Result |
-|---|---|---|
-| 1 | ARP reconnaissance | 10 hosts discovered |
-| 2 | TCP SYN scanning | Exposed services identified |
-| 3 | FTP brute-force against .107 | Failed |
-| 4 | FTP brute-force against .108 | Successful authentication |
-| 5 | FTP directory listing | Three files identified |
-| 6 | FTP file retrieval | Three download operations observed |
-
-## 6. Security Recommendations
-
-- Replace unencrypted FTP with SFTP or FTPS.
-- Enforce strong password policies.
-- Implement account lockout and authentication rate limiting.
-- Monitor abnormal ARP and TCP scanning activity.
-- Restrict access to unnecessary network services.
-- Centralize authentication logs in a SIEM.
-- Investigate and isolate compromised systems.
-
-## 7. Skills Demonstrated
+## Skills Demonstrated
 
 - Network Traffic Analysis
-- Wireshark Packet Investigation
-- Network Reconnaissance Detection
-- TCP SYN Scan Analysis
-- FTP Authentication Analysis
-- Brute-Force Attack Investigation
-- Incident Timeline Reconstruction
-- Security Reporting
-- Incident Mitigation Recommendations
+- Network Reconnaissance Investigation
+- Port Scanning Analysis
+- FTP Authentication Investigation
+- Incident Reconstruction
+- Evidence-Based Reporting
+- Security Mitigation Recommendations
 
-## 8. Project Documentation
+## Project Information
 
-Detailed investigation notes, Wireshark display filters, sanitized evidence, and the incident report will be added to this repository.
+**Project Type:** Individual Academic Project  
+**Program:** Cybersecurity Analysis – Algonquin College  
+**Analysis Tool:** Wireshark  
+**Evidence:** Seven PCAPNG network captures
 
 ---
 
-*Individual academic project developed as part of the Cybersecurity Analysis program at Algonquin College.*
-
+*This project demonstrates practical network investigation skills through packet-level analysis and evidence-based incident reporting.*
