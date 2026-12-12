@@ -214,7 +214,9 @@ The available captures do not establish the theft of financial information.
 - Evidence-Based Reporting
 - Security Recommendations
 
-## 8. Conclusion
+## 8. Evidence and Limitations
+
+## 9. Conclusion
 
 This investigation demonstrates the importance of network traffic monitoring and protocol-level analysis in identifying suspicious activities and investigating unauthorized access.
 
