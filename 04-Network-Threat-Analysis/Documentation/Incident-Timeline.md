@@ -7,7 +7,7 @@
 **Primary Target:** 192.168.2.108  
 **Secondary Target:** 192.168.2.107  
 **Analysis Tool:** Wireshark  
-**Evidence Sources:** Seven PCAPNG files
+**Evidence Sources:** Six PCAPNG files
 
 This timeline reconstructs the suspicious activities identified during the network traffic investigation.
 
