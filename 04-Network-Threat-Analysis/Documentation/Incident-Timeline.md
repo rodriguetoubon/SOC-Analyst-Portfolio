@@ -20,7 +20,7 @@ This timeline reconstructs the suspicious activities identified during the netwo
 | file04.pcapng | TCP SYN scan | 192.168.2.111 | 192.168.2.107 | HTTP, RPC, SMB and RDP services identified |
 | file05.pcapng | FTP connection attempts | 192.168.2.111 | 192.168.2.107:21 | Unsuccessful |
 | file06.pcapng | FTP authentication attempts | 192.168.2.111 | 192.168.2.108:21 | Successful authentication |
-| file07.pcapng | FTP directory listing and file retrieval | 192.168.2.111 | 192.168.2.108 | Two file retrievals observed (file.doc and Payment.txt.txt) |
+| file07.pcapng | FTP directory listing and file retrieval | 192.168.2.111 | 192.168.2.108 | Two file retrieval operations confirmed (file.doc and Payment.txt.txt). |
 
 ## 3. Incident Progression
 
