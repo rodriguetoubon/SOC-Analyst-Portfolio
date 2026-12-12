@@ -70,7 +70,7 @@ Both file transfers were confirmed by FTP response code 226 (Transfer complete).
 | Was port scanning observed? | Yes |
 | Were FTP brute-force attempts observed? | Yes |
 | Was unauthorized authentication successful? | Yes |
-| Was file retrieval observed? | Yes, three files |
+| Was file retrieval observed? | Yes, two retrieval operations (file.doc and Payment.txt.txt) |
 | Was financial data theft confirmed? | No |
 
 ## 5. Key Takeaways
