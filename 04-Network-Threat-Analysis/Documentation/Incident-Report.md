@@ -82,7 +82,7 @@ The source host performed TCP SYN scanning against two internal systems.
 
 - Approximately 1,999 SYN packets.
 - Scanning duration: approximately 4.6 seconds.
-- Identified open ports:
+- Identified responsive TCP ports (SYN/ACK responses):
   - 21 – FTP
   - 80 – HTTP
   - 3389 – RDP
@@ -91,7 +91,7 @@ The source host performed TCP SYN scanning against two internal systems.
 
 - Approximately 1,076 SYN packets.
 - Scanning duration: approximately 5.4 seconds.
-- Identified open ports:
+- Identified responsive TCP ports (SYN/ACK responses):
   - 80 – HTTP
   - 135 – RPC
   - 139 – NetBIOS
