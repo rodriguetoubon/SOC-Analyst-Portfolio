@@ -218,7 +218,7 @@ The available captures do not establish the theft of financial information.
 
 This investigation demonstrates the importance of network traffic monitoring and protocol-level analysis in identifying suspicious activities and investigating unauthorized access.
 
-By examining seven packet captures, the investigation reconstructed a sequence of reconnaissance, scanning, authentication attempts and unauthorized FTP access.
+By examining six packet captures, the investigation reconstructed a sequence of reconnaissance, scanning, authentication attempts and unauthorized FTP access.
 
 The findings highlight the importance of secure authentication, network segmentation, centralized monitoring and timely incident response.
 
