@@ -3,7 +3,7 @@
 
 ## 1. Executive Summary
 
-An investigation of seven PCAPNG network captures identified suspicious activities originating from an internal host, 192.168.2.111.
+An investigation of six PCAPNG network captures identified suspicious activities originating from an internal host, 192.168.2.111.
 
 The investigation revealed a sequence of activities involving:
 
@@ -21,7 +21,7 @@ Three files were requested and downloaded. However, two files were empty at the 
 
 ### Scope
 
-Seven network traffic capture files were examined using Wireshark.
+Six network traffic capture files were examined using Wireshark.
 
 The investigation focused on:
 
