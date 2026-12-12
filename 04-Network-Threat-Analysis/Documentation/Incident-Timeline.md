@@ -56,9 +56,11 @@ An authenticated FTP session was subsequently established.
 
 The attacker issued a directory listing command and identified three files.
 
-Three file retrieval operations were observed.
+Two file retrieval operations were observed:
+- file.doc
+- Payment.txt.txt
 
-Two files were empty at the time of capture.
+Both file transfers were confirmed by FTP response code 226 (Transfer complete).
 
 ## 4. Incident Outcome
 
