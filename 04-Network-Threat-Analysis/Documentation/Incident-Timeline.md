@@ -56,7 +56,7 @@ An authenticated FTP session was subsequently established.
 
 The attacker issued a directory listing command and identified three files.
 
-Two file retrieval operations were observed:
+Three file retrieval operations were observed.:
 - file.doc
 - Payment.txt.txt
 
