@@ -59,6 +59,7 @@ The attacker issued a directory listing command and identified three files.
 Three file retrieval operations were observed.:
 - file.doc
 - Payment.txt.txt
+- Test.txt.txt
 
 Both file transfers were confirmed by FTP response code 226 (Transfer complete).
 
