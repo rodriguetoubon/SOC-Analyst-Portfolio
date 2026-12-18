@@ -146,9 +146,9 @@ The three files were:
 
 | File | Size | Observed Activity |
 |---|---:|---|
-| file.doc | 129 bytes | Downloaded |
-| Payment.txt.txt | 0 bytes | Downloaded |
-| Test.txt.txt | 0 bytes | Downloaded |
+| file.doc | 129 bytes | Retrieved |
+| Payment.txt.txt | 0 bytes | Retrieved (empty file) |
+| Test.txt.txt | 0 bytes | Retrieved (empty file) |
 
 The contents of file.doc included entries associated with a password dictionary.
 
