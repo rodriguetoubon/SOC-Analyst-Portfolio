@@ -139,6 +139,7 @@ The investigation identified:
 - A SYST command identifying the server as Windows_NT.
 - A LIST command revealing three files.
 - Three RETR commands requesting file downloads.
+
 One additional FTP response code 226 was associated with the directory listing operation (LIST), rather than a file retrieval operation.
 
 The three files were:
