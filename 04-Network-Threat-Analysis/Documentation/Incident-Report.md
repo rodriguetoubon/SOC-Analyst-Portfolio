@@ -229,6 +229,8 @@ The available evidence is insufficient to conclude that sensitive financial info
 - Incident Reconstruction
 - Evidence-Based Reporting
 - Security Recommendations
+- Network Protocol Analysis
+- Security Incident Investigation and Reporting
 
 ## 8. Evidence and Limitations
 
