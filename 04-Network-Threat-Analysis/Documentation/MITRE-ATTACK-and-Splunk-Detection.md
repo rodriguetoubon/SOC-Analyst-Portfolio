@@ -100,6 +100,13 @@ The authenticated session was subsequently used to list and retrieve files.
 
 **Confidence:** High for successful account use; the account's default or compromised status cannot be independently established from the available evidence.
 
+| Observed Activity | MITRE ATT&CK Technique | Technique ID | Tactic |
+|---|---|---|---|
+| ARP-based host discovery | Remote System Discovery | T1018 | Discovery |
+| TCP SYN port scanning | Network Service Discovery | T1046 | Discovery |
+| FTP password guessing | Brute Force | T1110 | Credential Access |
+| Successful authentication using valid credentials | Valid Accounts | T1078 | Initial Access / Persistence / Privilege Escalation / Defense Evasion |
+
 Reference: https://attack.mitre.org/techniques/T1078/
 
 ## 3. Splunk Detection Use Cases
@@ -152,11 +159,11 @@ Illustrative Zeek connection fields:
 - `proto`
 
 ```spl
-index=network sourcetype="zeek:conn"
-proto=tcp
+index=network sourcetype="zeek:conn" proto=tcp
+| bin _time span=1m
 | stats dc(id.resp_p) as unique_ports
         count as connection_attempts
-        by id.orig_h id.resp_h
+        by _time id.orig_h id.resp_h
 | where unique_ports > 20
 | sort - unique_ports
 ```
@@ -180,9 +187,9 @@ Illustrative Zeek FTP fields:
 
 ```spl
 index=network sourcetype="zeek:ftp"
-| where reply_code >= 400
+| where reply_code="530"
 | stats count as failed_attempts
-        by id.orig_h id.resp_h
+        by id.orig_h id.resp_h user
 | where failed_attempts >= 10
 | sort - failed_attempts
 ```
@@ -240,6 +247,43 @@ index=network sourcetype="zeek:ftp"
 - Identifies source and destination combinations with repeated failures followed by success.
 
 For production use, add time-window correlation and verify that the events belong to the same authentication sequence.
+
+### 3.6 Detection: FTP File Retrieval
+
+**Objective:** Identify FTP file retrieval operations and detect potentially suspicious download activity.
+
+**Illustrative Zeek FTP fields:**
+
+- id.orig_h
+- id.resp_h
+- command
+- arg
+
+**Splunk SPL Query:**
+
+```spl
+index=network sourcetype="zeek:ftp"
+| where command="RETR"
+| stats count as file_retrieval_attempts
+        values(arg) as requested_files
+        by id.orig_h id.resp_h
+| where file_retrieval_attempts >= 3
+| sort - file_retrieval_attempts
+```
+
+**Detection Logic:**
+
+- Identifies FTP RETR commands.
+- Counts file retrieval requests.
+- Records the requested filenames.
+- Groups activity by source and destination.
+- Flags repeated file retrieval activity for further investigation.
+
+**Investigation Consideration:**
+
+A RETR command indicates a file retrieval request, but it does not independently prove that the file transfer was completed.
+
+FTP response codes and associated data connections should be examined to confirm successful transfers.
 
 ## 4. SOC Detection Workflow
 
