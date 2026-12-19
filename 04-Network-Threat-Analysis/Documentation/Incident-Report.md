@@ -25,7 +25,7 @@ The retrieved files were:
 
 The contents of file.doc included entries associated with a password dictionary. The other two files were empty at the time of capture.
 
-Although unauthorized access and file retrieval were confirmed, the available evidence does not establish the successful exfiltration of sensitive financial information.
+Although successful FTP authentication and file retrieval were confirmed, the available evidence does not establish whether the access was authorized or whether sensitive financial information was successfully exfiltrated.
 
 ## 2. Investigation Scope and Methodology
 
@@ -51,7 +51,7 @@ The investigation followed a structured network analysis process:
 3. Examine ARP requests and identify discovered hosts.
 4. Investigate TCP connection attempts and scan responses.
 5. Analyze FTP authentication requests and server responses.
-6. Reconstruct the sequence of unauthorized access.
+6. Reconstruct the sequence of suspicious activities and successful FTP access.
 7. Evaluate the observed file transfer activity.
 8. Formulate mitigation recommendations.
 
@@ -162,7 +162,7 @@ The contents of file.doc included entries associated with a password dictionary.
 
 The other two files were empty at the time of capture.
 
-**Assessment:** Successful FTP authentication and three file retrieval operations were confirmed. However, the available evidence does not establish whether the access was authorized or whether sensitive financial information was successfully exfiltrated..
+**Assessment:** Successful FTP authentication and three file retrieval operations were confirmed. However, the available evidence does not establish whether the access was authorized or whether sensitive financial information was successfully exfiltrated.
 
 ## 5. Incident Assessment
 
@@ -264,7 +264,7 @@ The findings and conclusions are therefore based exclusively on the available ne
 
 This investigation demonstrates the importance of network traffic monitoring and protocol-level analysis in identifying suspicious activities and investigating unauthorized access.
 
-By examining six packet captures, the investigation reconstructed a sequence of reconnaissance, scanning, authentication attempts and unauthorized FTP access.
+By examining six packet captures, the investigation reconstructed a sequence of reconnaissance, scanning, authentication attempts, successful FTP access and subsequent file retrieval.
 
 The findings highlight the importance of secure authentication, network segmentation, centralized monitoring and timely incident response.
 
