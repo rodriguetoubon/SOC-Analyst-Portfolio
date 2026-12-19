@@ -113,29 +113,34 @@ The source host performed TCP SYN scanning against two internal systems.
 
 ### 4.3 FTP Brute-Force Investigation
 
+### 4.3 FTP Authentication Investigation
+
 Captures: file05.pcapng and file06.pcapng
 
-Two distinct FTP access attempts were identified.
+Two distinct FTP access attempts were identified against internal systems.
 
 **Target 1: 192.168.2.107**
 
-- Approximately 720 connection attempts.
+- Approximately 720 TCP connection attempts targeting FTP port 21.
 - Duration: approximately 22 seconds.
-- FTP port 21 was closed.
+- TCP port 21 was closed.
 - Connection attempts were rejected with TCP RST responses.
 - No FTP session was established.
+- No FTP authentication exchange was observed.
 
-**Result: Unsuccessful access attempt.**
+**Result:** Unsuccessful FTP connection attempts.
 
 **Target 2: 192.168.2.108**
 
-- Approximately 180 username/password combinations.
-- Attempts occurred in less than 100 milliseconds.
+- Approximately 180 username/password combinations were attempted.
+- Attempts occurred within less than 100 milliseconds.
 - Multiple parallel connections were observed.
 - One authentication attempt was accepted.
 - FTP response code 230 confirmed successful authentication.
 
-**Result: Successful unauthorized authentication.**
+**Result:** Successful unauthorized FTP authentication.
+
+**Assessment:** The observed activity against 192.168.2.108 was consistent with an automated FTP brute-force attempt that resulted in successful authentication.
 
 ### 4.4 Unauthorized Access and File Retrieval
 
