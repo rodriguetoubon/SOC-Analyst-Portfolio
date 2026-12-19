@@ -231,6 +231,9 @@ The available evidence is insufficient to conclude that sensitive financial info
 - Security Recommendations
 - Network Protocol Analysis
 - Security Incident Investigation and Reporting
+- MITRE ATT&CK Mapping
+- Security Event Correlation
+- Technical Documentation
 
 ## 8. Evidence and Limitations
 
