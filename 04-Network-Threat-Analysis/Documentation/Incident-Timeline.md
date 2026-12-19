@@ -72,8 +72,6 @@ One additional FTP response code 226 corresponded to the directory listing opera
 
 Two retrieved files were empty at the time of capture.
 
-One additional 226 response corresponded to the directory listing operation (LIST), not a file download.
-
 ## 4. Incident Outcome
 
 | Investigation Question | Finding |
