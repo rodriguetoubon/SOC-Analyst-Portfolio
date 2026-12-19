@@ -9,7 +9,7 @@ The investigation revealed a sequence of activities involving:
 
 - Network reconnaissance.
 - TCP port scanning.
-- Repeated FTP authentication attempts.
+- Repeated FTP connection and authentication attempts.
 - Successful unauthorized FTP authentication.
 - Directory enumeration and file downloads.
 
@@ -61,7 +61,7 @@ The investigation followed a structured network analysis process:
 |---|---|---|
 | Suspicious Source Host | 192.168.2.111 | Origin of reconnaissance, port scanning and FTP authentication attempts |
 | Primary Target | 192.168.2.108 | Successful FTP authentication and file retrieval |
-| Secondary target | 192.168.2.107 | Port scanning and unsuccessful FTP connection attempts |
+| Secondary Target | 192.168.2.107 | Port scanning and unsuccessful FTP connection attempts |
 
 The source host was associated with MAC address 00:0c:29:d0:d8:a2.
 
@@ -111,13 +111,11 @@ The source host performed TCP SYN scanning against two internal systems.
 
 **Assessment:** The high volume of sequential TCP SYN requests indicated automated port scanning activity.
 
-### 4.3 FTP Brute-Force Investigation
-
 ### 4.3 FTP Authentication Investigation
 
 Captures: file05.pcapng and file06.pcapng
 
-Two distinct FTP access attempts were identified against internal systems.
+Two distinct FTP-related activities were identified against internal systems.
 
 **Target 1: 192.168.2.107**
 
@@ -174,7 +172,7 @@ The observed activity progressed through four principal stages:
 
 1. Internal network reconnaissance.
 2. TCP port scanning and service identification.
-3. FTP brute-force attempts against two systems.
+3. FTP connection attempts against 192.168.2.107 and brute-force authentication attempts against 192.168.2.108.
 4. Successful FTP authentication and file retrieval from 192.168.2.108.
 
 The evidence demonstrates a successful unauthorized access incident involving the FTP service.
@@ -232,7 +230,7 @@ The available evidence is insufficient to conclude that sensitive financial info
 - Evidence-Based Reporting
 - Security Recommendations
 
-### 8. Evidence and Limitations
+## 8. Evidence and Limitations
 
 ### 8.1 Evidence Sources
 
