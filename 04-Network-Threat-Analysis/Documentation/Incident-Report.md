@@ -146,18 +146,13 @@ Two distinct FTP access attempts were identified against internal systems.
 
 Capture: file07.pcapng
 
-Following successful FTP authentication, the source host established an authenticated session with 192.168.2.108.
+Three RETR commands were observed, corresponding to three file retrieval operations.
 
-The investigation identified:
+All three file transfers were confirmed by FTP response code 226 (Transfer complete).
 
-- A successful FTP session.
-- A SYST command identifying the server as Windows_NT.
-- A LIST command revealing three files.
-- Three RETR commands requesting file downloads.
+An additional FTP response code 226 was associated with the completion of the directory listing operation (LIST), rather than a file retrieval operation.
 
-One additional FTP response code 226 was associated with the directory listing operation (LIST), rather than a file retrieval operation.
-
-The three files were:
+The retrieved files were:
 
 | File | Size | Observed Activity |
 |---|---:|---|
