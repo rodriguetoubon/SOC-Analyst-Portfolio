@@ -175,7 +175,7 @@ The observed activity progressed through four principal stages:
 3. FTP connection attempts against 192.168.2.107 and brute-force authentication attempts against 192.168.2.108.
 4. Successful FTP authentication and file retrieval from 192.168.2.108.
 
-The evidence demonstrates successful FTP access following repeated authentication attempts, consistent with an unauthorized access incident.
+The observed activity is consistent with an automated FTP brute-force attempt that resulted in successful authentication and subsequent file retrieval. This pattern raises concerns about potential unauthorized access.
 
 The investigation confirms that the suspicious internal host 192.168.2.111 established a successful FTP session and subsequently retrieved files from 192.168.2.108.
 
