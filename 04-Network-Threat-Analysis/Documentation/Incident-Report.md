@@ -10,7 +10,7 @@ The investigation revealed a sequence of activities involving:
 - Network reconnaissance.
 - TCP port scanning.
 - Repeated FTP connection and authentication attempts.
-- Successful unauthorized FTP authentication.
+- Successful FTP authentication following repeated authentication attempts.
 - Directory enumeration and file downloads.
 
 The investigation confirmed unauthorized access to the FTP service hosted on 192.168.2.108.
@@ -175,7 +175,7 @@ The observed activity progressed through four principal stages:
 3. FTP connection attempts against 192.168.2.107 and brute-force authentication attempts against 192.168.2.108.
 4. Successful FTP authentication and file retrieval from 192.168.2.108.
 
-The evidence demonstrates a successful unauthorized access incident involving the FTP service.
+The evidence demonstrates successful FTP access following repeated authentication attempts, consistent with an unauthorized access incident.
 
 The investigation confirms unauthorized FTP access originating from the suspicious internal host 192.168.2.111.
 
