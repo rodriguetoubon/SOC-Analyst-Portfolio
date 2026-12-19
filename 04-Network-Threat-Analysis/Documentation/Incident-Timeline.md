@@ -20,7 +20,7 @@ This timeline reconstructs the suspicious activities identified during the netwo
 | file04.pcapng | TCP SYN scan | 192.168.2.111 | 192.168.2.107 | HTTP, RPC, SMB and RDP services identified |
 | file05.pcapng | FTP connection attempts | 192.168.2.111 | 192.168.2.107:21 | Unsuccessful |
 | file06.pcapng | FTP authentication attempts | 192.168.2.111 | 192.168.2.108:21 | Successful authentication |
-| file07.pcapng | FTP directory listing and file retrieval | 192.168.2.111 | 192.168.2.108 | Two file retrieval operations confirmed (file.doc and Payment.txt.txt). |
+| file07.pcapng | FTP directory listing and file retrieval | 192.168.2.111 | 192.168.2.108 | Three file retrieval operations confirmed (file.doc, Payment.txt.txt and Test.txt.txt). |
 
 ## 3. Incident Progression
 
@@ -38,11 +38,11 @@ The primary target exposed FTP, HTTP and RDP services.
 
 The secondary target exposed HTTP, RPC, SMB and RDP services.
 
-### Phase 3 – FTP Authentication Attempts
+### Phase 3 – FTP Access and Authentication Attempts
 
 The source host attempted to access the FTP service on two targets.
 
-The attempts against 192.168.2.107 failed because TCP port 21 was closed.
+The connection attempts against 192.168.2.107 were rejected because TCP port 21 was closed. No FTP authentication exchange occurred.
 
 The attempts against 192.168.2.108 included approximately 180 username/password combinations.
 
@@ -62,6 +62,16 @@ The attacker issued a directory listing command and identified three files.
 
 All three file retrieval operations were confirmed by FTP response code 226 (Transfer complete).
 
+The retrieved files were:
+
+- file.doc (129 bytes)
+- Payment.txt.txt (0 bytes)
+- Test.txt.txt (0 bytes)
+
+One additional FTP response code 226 corresponded to the directory listing operation (LIST), rather than a file download.
+
+Two retrieved files were empty at the time of capture.
+
 One additional 226 response corresponded to the directory listing operation (LIST), not a file download.
 
 ## 4. Incident Outcome
@@ -70,9 +80,10 @@ One additional 226 response corresponded to the directory listing operation (LIS
 |---|---|
 | Was reconnaissance observed? | Yes |
 | Was port scanning observed? | Yes |
-| Were FTP brute-force attempts observed? | Yes |
+| Were FTP brute-force attempts observed? | Yes, against 192.168.2.108 |
+| Were unsuccessful FTP connection attempts observed? | Yes, against 192.168.2.107 |
 | Was unauthorized authentication successful? | Yes |
-| Was file retrieval observed? | Yes, two retrieval operations (file.doc and Payment.txt.txt) |
+| Was file retrieval observed? | Yes, three retrieval operations |
 | Was financial data theft confirmed? | No |
 
 ## 5. Key Takeaways
