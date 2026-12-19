@@ -13,7 +13,7 @@ The investigation revealed a sequence of activities involving:
 - Successful FTP authentication following repeated authentication attempts.
 - Directory enumeration and file downloads.
 
-The investigation confirmed unauthorized access to the FTP service hosted on 192.168.2.108.
+The investigation confirmed successful access to the FTP service hosted on 192.168.2.108 following repeated authentication attempts.
 
 Three FTP file retrieval operations were observed and confirmed through FTP response code 226.
 
@@ -136,11 +136,11 @@ Two distinct FTP-related activities were identified against internal systems.
 - One authentication attempt was accepted.
 - FTP response code 230 confirmed successful authentication.
 
-**Result:** Successful unauthorized FTP authentication.
+**Result:** Successful FTP authentication following repeated authentication attempts.
 
 **Assessment:** The observed activity against 192.168.2.108 was consistent with an automated FTP brute-force attempt that resulted in successful authentication.
 
-### 4.4 Unauthorized Access and File Retrieval
+### 4.4 FTP Session Analysis and File Retrieval
 
 Capture: file07.pcapng
 
@@ -162,7 +162,7 @@ The contents of file.doc included entries associated with a password dictionary.
 
 The other two files were empty at the time of capture.
 
-**Assessment:** Unauthorized FTP access and file retrieval were confirmed. Successful theft of financial information was not established by the available evidence.
+**Assessment:** Successful FTP authentication and three file retrieval operations were confirmed. However, the available evidence does not establish whether the access was authorized or whether sensitive financial information was successfully exfiltrated..
 
 ## 5. Incident Assessment
 
@@ -177,7 +177,7 @@ The observed activity progressed through four principal stages:
 
 The evidence demonstrates successful FTP access following repeated authentication attempts, consistent with an unauthorized access incident.
 
-The investigation confirms unauthorized FTP access originating from the suspicious internal host 192.168.2.111.
+The investigation confirms that the suspicious internal host 192.168.2.111 established a successful FTP session and subsequently retrieved files from 192.168.2.108.
 
 The observed sequence demonstrates network reconnaissance, service enumeration, automated FTP authentication attempts, successful authentication and subsequent file retrieval.
 
