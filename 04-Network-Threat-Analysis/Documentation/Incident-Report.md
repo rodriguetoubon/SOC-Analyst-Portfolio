@@ -15,7 +15,17 @@ The investigation revealed a sequence of activities involving:
 
 The investigation confirmed unauthorized access to the FTP service hosted on 192.168.2.108.
 
-Three files were requested and downloaded. However, two files were empty at the time of capture. The available evidence does not establish that sensitive financial information was successfully exfiltrated.
+Three FTP file retrieval operations were observed and confirmed through FTP response code 226.
+
+The retrieved files were:
+
+- file.doc (129 bytes)
+- Payment.txt.txt (0 bytes)
+- Test.txt.txt (0 bytes)
+
+The contents of file.doc included entries associated with a password dictionary. The other two files were empty at the time of capture.
+
+Although unauthorized access and file retrieval were confirmed, the available evidence does not establish the successful exfiltration of sensitive financial information.
 
 ## 2. Investigation Scope and Methodology
 
