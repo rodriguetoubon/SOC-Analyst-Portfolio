@@ -54,7 +54,7 @@ An authenticated FTP session was subsequently established.
 
 ### Phase 5 – File Access and Retrieval
 
-The attacker issued a directory listing command and identified three files.
+The source host issued a directory listing command and identified three files..
 
 - file.doc
 - Payment.txt.txt
