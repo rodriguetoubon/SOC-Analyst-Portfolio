@@ -179,7 +179,13 @@ The observed activity progressed through four principal stages:
 
 The evidence demonstrates a successful unauthorized access incident involving the FTP service.
 
-The available captures do not establish the theft of financial information.
+The investigation confirms unauthorized FTP access originating from the suspicious internal host 192.168.2.111.
+
+The observed sequence demonstrates network reconnaissance, service enumeration, automated FTP authentication attempts, successful authentication and subsequent file retrieval.
+
+Although three file retrieval operations were confirmed, two files contained no data at the time of capture.
+
+The available evidence is insufficient to conclude that sensitive financial information was successfully exfiltrated.
 
 ## 6. Security Recommendations
 
@@ -226,7 +232,35 @@ The available captures do not establish the theft of financial information.
 - Evidence-Based Reporting
 - Security Recommendations
 
-## 8. Evidence and Limitations
+### 8. Evidence and Limitations
+
+### 8.1 Evidence Sources
+
+The investigation was based on six PCAPNG network traffic captures analyzed using Wireshark.
+
+The collected evidence included:
+
+- ARP requests associated with internal network reconnaissance.
+- TCP SYN packets indicating port scanning activity.
+- FTP connection attempts and authentication exchanges.
+- FTP response codes confirming successful authentication.
+- FTP LIST and RETR commands identifying and retrieving files.
+- FTP response code 226 confirming completed transfer operations.
+
+### 8.2 Investigation Limitations
+
+The investigation was limited to the network traffic available in the provided packet captures.
+
+The following limitations were identified:
+
+- The identity of the individual or process operating the source host was not established.
+- The investigation did not establish how the FTP credentials were originally obtained.
+- The packet captures do not establish whether additional unauthorized activities occurred outside the observed period.
+- Two retrieved files were empty at the time of capture.
+- The available evidence does not establish successful financial data exfiltration.
+- No independent verification of the FTP server's file system or authentication logs was performed.
+
+The findings and conclusions are therefore based exclusively on the available network evidence.
 
 ## 9. Conclusion
 
