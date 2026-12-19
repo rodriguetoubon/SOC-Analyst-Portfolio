@@ -57,11 +57,11 @@ The investigation followed a structured network analysis process:
 
 ## 3. Systems Identified
 
-| Role | IP Address | Investigation Findings |
+| System Role | IP Address | Investigation Findings |
 |---|---|---|
-| Suspicious source host | 192.168.2.111 | Origin of reconnaissance, scans and FTP attempts |
-| FTP target | 192.168.2.108 | Successful unauthorized FTP access |
-| Secondary target | 192.168.2.107 | Port scanning and unsuccessful FTP access |
+| Suspicious Source Host | 192.168.2.111 | Origin of reconnaissance, port scanning and FTP authentication attempts |
+| Primary Target | 192.168.2.108 | Successful FTP authentication and file retrieval |
+| Secondary target | 192.168.2.107 | Port scanning and unsuccessful FTP connection attempts |
 
 The source host was associated with MAC address 00:0c:29:d0:d8:a2.
 
