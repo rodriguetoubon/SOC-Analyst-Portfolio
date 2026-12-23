@@ -27,7 +27,7 @@ The objective is to demonstrate how packet-level network investigation can be tr
 - 10 active hosts discovered
 - Sequential host discovery activity
 
-**Assessment:** Consistent with remote system discovery behavior.
+**Assessment:** The observed ARP activity is consistent with local network host discovery. It may be mapped to T1018 (Remote System Discovery), although the exact discovery method and tool cannot be established from the available evidence.
 
 **Confidence:** Medium – the behavior is observed, but the exact tool used is not established.
 
@@ -148,7 +148,7 @@ index=network event_type="arp_request"
 
 The threshold of 50 is an initial laboratory value and must be tuned to the environment.
 
-### 3.2 Detection: TCP SYN Port Scanning
+### 3.2 Detection: TCP Port Scan Detection
 
 **Objective:** Detect hosts attempting connections to numerous destination ports.
 
@@ -188,8 +188,9 @@ Illustrative Zeek FTP fields:
 ```spl
 index=network sourcetype="zeek:ftp"
 | where reply_code="530"
+| bin _time span=5m
 | stats count as failed_attempts
-        by id.orig_h id.resp_h user
+        by _time id.orig_h id.resp_h user
 | where failed_attempts >= 10
 | sort - failed_attempts
 ```
@@ -208,7 +209,7 @@ Validate the FTP response codes and field mappings in your actual logs before de
 
 ```spl
 index=network sourcetype="zeek:ftp"
-| where reply_code == 230
+| where reply_code="230"
 | table _time id.orig_h id.resp_h user reply_code
 | sort - _time
 ```
@@ -221,7 +222,7 @@ index=network sourcetype="zeek:ftp"
 
 A successful login is not automatically malicious. Correlate it with preceding failures and unusual source activity.
 
-### 3.5 Detection: Failed Authentication Followed by Success
+### 3.5 Detection: Repeated FTP Authentication Failures and Successful Login
 
 **Objective:** Identify a potential brute-force attack followed by successful authentication.
 
@@ -246,7 +247,7 @@ index=network sourcetype="zeek:ftp"
 - Counts successful authentication responses.
 - Identifies source and destination combinations with repeated failures followed by success.
 
-For production use, add time-window correlation and verify that the events belong to the same authentication sequence.
+This query identifies source and destination combinations with repeated FTP authentication failures and at least one successful login. It does not establish the chronological order of these events. For production use, implement time-window correlation to verify that failed authentication attempts occurred before a successful login.
 
 ### 3.6 Detection: FTP File Retrieval
 
