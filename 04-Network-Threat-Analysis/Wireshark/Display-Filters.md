@@ -3,7 +3,7 @@
 
 ## 1. Project Overview
 
-This document contains Wireshark display filters used during the investigation of seven PCAPNG files.
+This document contains Wireshark display filters used during the investigation of six PCAPNG files.
 
 The filters support network reconnaissance analysis, TCP port scanning investigation, FTP authentication analysis, and file transfer examination.
 
