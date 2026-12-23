@@ -27,6 +27,39 @@ The objective was to identify suspicious network activity, investigate potential
 | FTP authentication against .108 | Successful authentication observed |
 | FTP file retrieval | Three RETR commands observed; one non-empty file identified |
 
+## Investigation Evidence
+
+The following screenshots provide visual evidence of the network activities identified during the investigation.
+
+### 1. ARP Host Discovery
+![ARP Host Discovery](Screenshots/01-arp-host-discovery.png)
+
+Identified ARP-based host discovery activity involving multiple internal network addresses.
+
+### 2. TCP SYN Port Scanning
+![TCP SYN Scan - Host 192.168.2.107](Screenshots/02a-tcp-syn-scan-192.168.2.107.png)
+
+![TCP SYN Scan - Host 192.168.2.108](Screenshots/02b-tcp-syn-scan-192.168.2.108.png)
+
+Observed TCP SYN scanning activity targeting two internal hosts.
+
+### 3. FTP Authentication Investigation
+![FTP Failed Authentication](Screenshots/04a-ftp-failed-authentication.png)
+
+![FTP Successful Authentication](Screenshots/04b-ftp-successful-authentication.png)
+
+Identified repeated FTP authentication failures followed by a successful login response.
+
+### 4. FTP Directory Listing and File Retrieval
+![FTP Directory Listing and File Retrieval](Screenshots/05-ftp-directory-listing-and-file-retrieval.png)
+
+Observed one directory listing command and three file retrieval requests.
+
+### 5. FTP Transfer Completion
+![FTP Transfer Completion](Screenshots/06-ftp-transfer-completion.png)
+
+Observed FTP server responses indicating transfer completion.
+
 ## Tools and Technologies
 
 - Wireshark
