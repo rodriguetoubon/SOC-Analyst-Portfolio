@@ -19,7 +19,7 @@ The objective is to demonstrate how packet-level network investigation can be tr
 
 **Observed Behavior:**
 
-The suspicious host generated 507 ARP requests within approximately 2.7 seconds, identifying 10 active hosts on the internal network.
+**Assessment:** The observed ARP activity is consistent with local network host discovery. It may be mapped to T1018 (Remote System Discovery), although the exact discovery method and tool cannot be established from the available evidence.
 
 **Evidence:**
 - Source: 192.168.2.111
@@ -96,7 +96,7 @@ The authenticated session was subsequently used to list and retrieve files.
 - Server response code 230
 - Subsequent LIST and RETR commands
 
-**Assessment:** Consistent with the abuse of valid account credentials.
+**Assessment:** The successful FTP authentication demonstrates the use of valid account credentials. However, the available evidence does not establish whether the credentials were compromised or whether their use was unauthorized.
 
 **Confidence:** High for successful account use; the account's default or compromised status cannot be independently established from the available evidence.
 
