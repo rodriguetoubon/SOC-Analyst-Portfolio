@@ -1,32 +1,31 @@
-
 # Network Threat Analysis & Incident Investigation
 
 **Network Security | Digital Forensics | Threat Detection**
 
 ## Project Overview
 
-An individual network security investigation involving seven PCAPNG files analyzed with Wireshark.
+An individual network security investigation involving six PCAPNG files analyzed with Wireshark.
 
-The objective was to identify suspicious network activity, investigate potential attacks, determine whether unauthorized access occurred, and assess the observed impact.
+The objective was to identify suspicious network activity, investigate potential attacks, assess authentication events, and evaluate the observed impact.
 
 ## Investigation Highlights
 
-- Identified suspicious ARP reconnaissance activity.
-- Investigated TCP SYN port scanning.
-- Analyzed repeated FTP authentication attempts.
-- Confirmed successful unauthorized FTP authentication.
-- Investigated FTP directory listing and file retrieval.
-- Developed security recommendations.
+- Identified suspicious ARP-based host discovery activity.
+- Investigated TCP SYN port scanning against two internal hosts.
+- Analyzed repeated FTP credential attempts.
+- Identified successful FTP authentication following repeated credential attempts.
+- Investigated FTP directory listing and file retrieval activity.
+- Developed security recommendations and illustrative SIEM detection queries.
 
 ## Key Findings
 
-| Activity | Result |
+| **Activity** | **Result** |
 |---|---|
-| ARP reconnaissance | 10 active hosts discovered |
+| ARP host discovery | 10 active hosts identified |
 | TCP SYN scanning | Two internal targets identified |
-| FTP attack against .107 | Unsuccessful |
-| FTP attack against .108 | Successful authentication |
-| FTP file retrieval | Three downloads observed |
+| FTP connection attempts against .107 | Unsuccessful; port 21 was closed |
+| FTP authentication against .108 | Successful authentication observed |
+| FTP file retrieval | Three RETR commands observed; one non-empty file identified |
 
 ## Tools and Technologies
 
@@ -36,6 +35,8 @@ The objective was to identify suspicious network activity, investigate potential
 - ARP
 - FTP
 - TCP SYN Analysis
+- MITRE ATT&CK
+- Splunk SPL (detection query development)
 
 ## Technical Documentation
 
@@ -44,6 +45,10 @@ The objective was to identify suspicious network activity, investigate potential
 - [Detailed Incident Report](Documentation/Incident-Report.md)
 - [Incident Timeline](Documentation/Incident-Timeline.md)
 
+### Detection Engineering
+
+- [MITRE ATT&CK Mapping & Splunk Detection](Documentation/MITRE-ATTACK-and-Splunk-Detection.md)
+
 ### Wireshark Analysis
 
 - [Wireshark Display Filters](Wireshark/Display-Filters.md)
@@ -51,10 +56,14 @@ The objective was to identify suspicious network activity, investigate potential
 ## Skills Demonstrated
 
 - Network Traffic Analysis
-- Network Reconnaissance Investigation
-- Port Scanning Analysis
+- Wireshark Investigation
+- Network Reconnaissance Analysis
+- TCP Port Scanning Detection
 - FTP Authentication Investigation
+- Brute-Force Behavior Analysis
 - Incident Reconstruction
+- MITRE ATT&CK Mapping
+- SIEM Detection Logic Development
 - Evidence-Based Reporting
 - Security Mitigation Recommendations
 
@@ -63,8 +72,10 @@ The objective was to identify suspicious network activity, investigate potential
 **Project Type:** Individual Academic Project  
 **Program:** Cybersecurity Analysis – Algonquin College  
 **Analysis Tool:** Wireshark  
-**Evidence:** Seven PCAPNG network captures
+**Evidence:** Six PCAPNG network captures
 
 ---
 
-*This project demonstrates practical network investigation skills through packet-level analysis and evidence-based incident reporting.*
+*This project demonstrates practical network investigation skills through packet-level analysis, evidence correlation, incident reconstruction, and security reporting.*
+
+**Note:** The Splunk detection queries are illustrative and have not yet been validated against an imported Splunk dataset.
