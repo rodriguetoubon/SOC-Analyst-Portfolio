@@ -264,8 +264,6 @@ The observed activity was consistent with the controlled laboratory tests.
 
 ## 9. Evidence and Screenshots
 
-## 9. Evidence and Screenshots
-
 ### 9.1 Execution Policy Bypass Detection
 
 ![Execution Policy Bypass Detection](Screenshots/09-powershell-executionpolicy-bypass-detection.png)
