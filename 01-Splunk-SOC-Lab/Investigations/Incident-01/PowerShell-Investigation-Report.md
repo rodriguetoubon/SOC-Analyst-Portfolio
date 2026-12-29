@@ -264,16 +264,42 @@ The observed activity was consistent with the controlled laboratory tests.
 
 ## 9. Evidence and Screenshots
 
-Screenshots supporting this investigation should be stored in the project's Screenshots directory.
+## 9. Evidence and Screenshots
 
-Suggested evidence:
+### 9.1 Execution Policy Bypass Detection
 
-1. Sysmon Event ID 1 process creation events.
-2. PowerShell detection search results.
-3. Detection classifications for suspicious PowerShell indicators.
-4. Splunk alert configuration.
-5. Triggered Alerts validation.
-6. PowerShell parent-child process investigation.
-7. Process tree reconstruction.
+![Execution Policy Bypass Detection](Screenshots/09-powershell-executionpolicy-bypass-detection.png)
+
+Splunk identified a PowerShell process using the ExecutionPolicy Bypass parameter.
+
+### 9.2 Encoded PowerShell Command Detection
+
+![Encoded PowerShell Command Detection](Screenshots/10-powershell-encoded-command-detection.png)
+
+The search identified a PowerShell process using the EncodedCommand parameter.
+
+### 9.3 Hidden PowerShell Window Detection
+
+![Hidden PowerShell Window Detection](Screenshots/11-powershell-hidden-window-detection.png)
+
+The search identified PowerShell executions using the WindowStyle Hidden parameter.
+
+### 9.4 DownloadString Keyword Detection
+
+![DownloadString Keyword Detection](Screenshots/12-powershell-downloadstring-detection.png)
+
+The search identified a command line containing the DownloadString keyword.
+
+### 9.5 Scheduled Alert Validation
+
+![Scheduled Alert Triggered](Screenshots/13-splunk-scheduled-alert-triggered.png)
+
+The scheduled Splunk alert successfully generated a triggered alert during laboratory validation.
+
+### 9.6 Alert Event Investigation
+
+![PowerShell Alert Event Investigation](Screenshots/14-powershell-alert-event-investigation.png)
+
+The resulting event was examined to identify the user, process image, command line, and detection classification.
 
 All screenshots should demonstrate actual laboratory results and should not expose passwords, tokens, or other sensitive information.
