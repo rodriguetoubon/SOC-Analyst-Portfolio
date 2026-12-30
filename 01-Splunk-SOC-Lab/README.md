@@ -83,7 +83,10 @@ The scenario demonstrates the use of endpoint telemetry and SPL-based analysis t
 
 **In Progress**
 
-The Splunk SOC Home Lab has been deployed and the first authentication failure detection scenario has been successfully implemented and validated.
+The Splunk SOC Home Lab has been deployed, and two detection scenarios have been successfully implemented and validated:
+
+- Multiple Failed Network Logons.
+- Suspicious PowerShell Execution.
 
 Additional detection scenarios, investigations, dashboards, and technical documentation will be developed progressively.
 
