@@ -105,27 +105,33 @@ The scheduled alert was successfully triggered during controlled testing.
 
 ## 7. Screenshots and Evidence
 
-### Initial Successful Login Correlation
-
-![Initial Successful Login Correlation](../Screenshots/12-successful-login-after-failed-attempts.png)
-
 ### Positive Correlation Test
+
+Three failed network logon attempts followed by a successful authentication for the same laboratory account.
 
 ![Positive Correlation Test](../Screenshots/13-login-correlation-positive.png)
 
 ### Negative Correlation Test
 
+Two failed authentication attempts followed by a successful logon. The detection threshold was not reached.
+
 ![Negative Correlation Test](../Screenshots/14-login-correlation-negative.png)
 
 ### Multi-Account Correlation
+
+Validation that authentication events from different laboratory accounts are evaluated independently.
 
 ![Multi-Account Correlation](../Screenshots/15-multi-account-correlation.png)
 
 ### Scheduled Alert Triggering
 
+Evidence of the scheduled Splunk alert being automatically triggered during controlled testing.
+
 ![Successful Login Alert Triggered](../Screenshots/16-successful-login-alert-triggered.png)
 
 ### Alert Search Results
+
+Detailed results identifying the successful authentication preceded by three failed network logon attempts.
 
 ![Successful Login Alert Results](../Screenshots/17-successful-login-alert-results.png)
 
