@@ -114,11 +114,23 @@ A subsequent test confirmed that another alert could be generated after the supp
 
 ## 7. Screenshots and Evidence
 
-The following screenshots provide evidence of the detection and validation process:
+### Windows Security Event Generation
 
-- `../Screenshots/09-multiple-failed-logons-alert-triggered.webp`
-- `../Screenshots/10-windows-failed-logon-events.webp`
-- `../Screenshots/11-splunk-alert-throttling-validation.webp`
+Three distinct Windows Security Event ID 4625 records generated during the controlled authentication failure test.
+
+![Windows Failed Logon Events](../Screenshots/10-windows-failed-logon-events.webp)
+
+### Splunk Detection and Alert Triggering
+
+Splunk successfully identified three failed network logon attempts against the same laboratory account within the five-minute detection window.
+
+![Multiple Failed Logons Alert](../Screenshots/09-multiple-failed-logons-alert-triggered.webp)
+
+### Alert Throttling Validation
+
+Validation of the scheduled alert and its five-minute suppression period.
+
+![Splunk Alert Throttling Validation](../Screenshots/11-splunk-alert-throttling-validation.webp)
 
 ## 8. Security Analysis
 
