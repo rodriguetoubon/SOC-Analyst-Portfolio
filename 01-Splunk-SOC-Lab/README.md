@@ -38,7 +38,7 @@ The laboratory includes the following detection scenarios:
 |---|---|---|
 | 01 | Multiple Failed Network Logons | Completed and validated |
 | 02 | Successful Login After Multiple Failed Attempts | Planned |
-| 03 | Suspicious PowerShell Execution | In progress |
+| 03 | Suspicious PowerShell Execution | Completed and validated |
 | 04 | Potential Privilege Escalation | Planned |
 | 05 | Suspicious Network Connections | Planned |
 
