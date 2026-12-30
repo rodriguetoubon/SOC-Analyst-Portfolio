@@ -42,7 +42,7 @@ The laboratory includes the following detection scenarios:
 | 04 | Potential Privilege Escalation | Planned |
 | 05 | Suspicious Network Connections | Planned |
 
-## Completed Detection Scenario
+## Completed Detection Scenarios
 
 ### 01 – Multiple Failed Network Logons
 
@@ -64,30 +64,20 @@ Windows generated the failed authentication events, Splunk successfully collecte
 
 **Technical documentation:** [Failed Login Detection](Detection-Rules/Failed-Login-Detection.md)
 
-## Project Structure
+### 03 – Suspicious PowerShell Execution
 
-```text
-01-Splunk-SOC-Lab/
-├── README.md
-├── Detection-Rules/
-│   └── Failed-Login-Detection.md
-├── Investigations/
-├── Screenshots/
-└── Architecture/
-```
+Implemented and validated a detection scenario focused on identifying potentially suspicious PowerShell process execution through Sysmon telemetry and Splunk.
 
-## Skills Demonstrated
+**Detection characteristics:**
 
-- SIEM deployment and configuration.
-- Windows Security Event Log analysis.
-- Sysmon endpoint monitoring.
-- SPL query development.
-- Authentication failure detection.
-- Event correlation and aggregation.
-- Scheduled alert configuration.
-- Alert throttling and validation.
-- PowerShell-based security testing.
-- Security monitoring and detection engineering.
+- Sysmon Event ID 1 (Process Creation).
+- PowerShell process identification.
+- Analysis of suspicious command-line execution patterns.
+- Examination of process attributes and parent-child relationships.
+- Investigation of process execution details.
+- Controlled testing and detection validation.
+
+The scenario demonstrates the use of endpoint telemetry and SPL-based analysis to identify and investigate potentially suspicious PowerShell activity.
 
 ## Project Status
 
