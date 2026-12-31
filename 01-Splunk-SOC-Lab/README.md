@@ -39,7 +39,7 @@ The laboratory includes the following detection scenarios:
 | 01    | Multiple Failed Network Logons                  | Completed and validated |
 | 02    | Successful Login After Multiple Failed Attempts | Completed and validated |
 | 03    | Suspicious PowerShell Execution                 | Completed and validated |
-| 04    | Potential Privilege Escalation                  | Planned                 |
+| 04    | Potential Privilege Escalation                  | Completed and validated |
 | 05    | Suspicious Network Connections                  | Planned                 |
 
 ## Completed Detection Scenarios
@@ -62,7 +62,7 @@ The detection was tested using controlled authentication failures against a dedi
 
 Windows generated the failed authentication events, Splunk successfully collected and correlated them, and the scheduled alert was confirmed to trigger.
 
-**Technical documentation:** [Failed Login Detection](Detection-Rules/Failed-Login-Detection.md)
+**Technical documentation:** [Failed Login Detection](Detection-Rules/01-Failed-Login-Detection.md)
 
 ### 02 – Successful Login After Multiple Failed Attempts
 
@@ -82,7 +82,7 @@ Implemented and validated a Splunk detection rule designed to identify successfu
 
 The detection was tested using three dedicated laboratory accounts. Splunk successfully identified accounts with three failed authentication attempts followed by a successful logon while excluding the account that did not meet the detection threshold.
 
-**Technical documentation:** [Successful Login After Failed Attempts](Detection-Rules/Successful-Login-After-Failed-Attempts.md)
+**Technical documentation:** [Successful Login After Failed Attempts](Detection-Rules/02-Successful-Login-After-Failed-Attempts.md)
 
 ### 03 – Suspicious PowerShell Execution
 
@@ -99,15 +99,39 @@ Implemented and validated a detection scenario focused on identifying potentiall
 
 The scenario demonstrates the use of endpoint telemetry and SPL-based analysis to identify and investigate potentially suspicious PowerShell activity.
 
+### 04 – Potential Privilege Escalation
+
+Implemented and validated a Splunk detection rule designed to identify modifications to the local Windows Administrators group that may indicate unauthorized privilege escalation.
+
+**Detection characteristics:**
+
+- Windows Security Event ID 4732 (A member was added to a security-enabled local group).
+- Monitoring of local Administrators group membership changes.
+- Identification of the account performing the modification.
+- Identification of the account added to the privileged group.
+- Filtering based on the built-in Administrators group SID.
+- Positive and negative controlled testing.
+- Scheduled Splunk alert execution.
+- High severity classification.
+
+The detection was tested using a dedicated standard local account. The account was temporarily added to the local Administrators group to simulate a privilege escalation scenario.
+
+Splunk successfully detected the modification, identified the responsible account and the added member, and generated the scheduled security alert.
+
+A negative test involving a non-privileged local group confirmed that the detection excluded modifications outside the targeted Administrators group.
+
+**Technical documentation:** [Potential Privilege Escalation](Detection-Rules/04-Potential-Privilege-Escalation.md)
+
 ## Project Status
 
 **In Progress**
 
-The Splunk SOC Home Lab has been deployed, and three detection scenarios have been successfully implemented and validated:
+The Splunk SOC Home Lab has been deployed, and four detection scenarios have been successfully implemented and validated:
 
 - Multiple Failed Network Logons.
 - Successful Login After Multiple Failed Attempts.
 - Suspicious PowerShell Execution.
+- Potential Privilege Escalation.
 
 Additional detection scenarios, investigations, dashboards, and technical documentation will be developed progressively.
 
