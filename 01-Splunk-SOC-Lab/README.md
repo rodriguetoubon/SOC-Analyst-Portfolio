@@ -21,26 +21,26 @@ The lab simulates security monitoring scenarios commonly encountered in a Securi
 
 ## Technologies and Tools
 
-| Technology | Purpose |
-|---|---|
-| Splunk Enterprise | SIEM, log analysis, detection, and alerting |
-| Windows | Endpoint monitoring and security event generation |
-| Sysmon | Detailed endpoint activity monitoring |
-| PowerShell | System administration, testing, and automation |
-| Linux | Supporting laboratory environment |
-| Windows Event Logs | Security event collection and investigation |
+| **Technology**     | **Purpose**                                       |
+| ------------------ | ------------------------------------------------- |
+| Splunk Enterprise  | SIEM, log analysis, detection, and alerting       |
+| Windows            | Endpoint monitoring and security event generation |
+| Sysmon             | Detailed endpoint activity monitoring             |
+| PowerShell         | System administration, testing, and automation    |
+| Linux              | Supporting laboratory environment                 |
+| Windows Event Logs | Security event collection and investigation       |
 
 ## Detection Scenarios
 
 The laboratory includes the following detection scenarios:
 
-| # | Detection Scenario | Status |
-|---|---|---|
-| 01 | Multiple Failed Network Logons | Completed and validated |
-| 02 | Successful Login After Multiple Failed Attempts | Completed and validated |
-| 03 | Suspicious PowerShell Execution | Completed and validated |
-| 04 | Potential Privilege Escalation | Planned |
-| 05 | Suspicious Network Connections | Planned |
+| **#** | **Detection Scenario**                          | **Status**              |
+| ----- | ----------------------------------------------- | ----------------------- |
+| 01    | Multiple Failed Network Logons                  | Completed and validated |
+| 02    | Successful Login After Multiple Failed Attempts | Completed and validated |
+| 03    | Suspicious PowerShell Execution                 | Completed and validated |
+| 04    | Potential Privilege Escalation                  | Planned                 |
+| 05    | Suspicious Network Connections                  | Planned                 |
 
 ## Completed Detection Scenarios
 
@@ -64,6 +64,26 @@ Windows generated the failed authentication events, Splunk successfully collecte
 
 **Technical documentation:** [Failed Login Detection](Detection-Rules/Failed-Login-Detection.md)
 
+### 02 – Successful Login After Multiple Failed Attempts
+
+Implemented and validated a Splunk detection rule designed to identify successful Windows network logons preceded by at least three failed authentication attempts within a five-minute sliding time window.
+
+**Detection characteristics:**
+
+- Windows Security Event ID 4625 (Failed Logon).
+- Windows Security Event ID 4624 (Successful Logon).
+- Network logon monitoring (Logon Type 3).
+- Correlation based on the same user account, source IP address, destination host, and logon type.
+- Five-minute sliding time window using SPL `streamstats`.
+- Positive and negative controlled testing.
+- Multi-account correlation validation.
+- Scheduled Splunk alert execution.
+- Five-minute alert throttling.
+
+The detection was tested using three dedicated laboratory accounts. Splunk successfully identified accounts with three failed authentication attempts followed by a successful logon while excluding the account that did not meet the detection threshold.
+
+**Technical documentation:** [Successful Login After Failed Attempts](Detection-Rules/Successful-Login-After-Failed-Attempts.md)
+
 ### 03 – Suspicious PowerShell Execution
 
 Implemented and validated a detection scenario focused on identifying potentially suspicious PowerShell process execution through Sysmon telemetry and Splunk.
@@ -83,9 +103,10 @@ The scenario demonstrates the use of endpoint telemetry and SPL-based analysis t
 
 **In Progress**
 
-The Splunk SOC Home Lab has been deployed, and two detection scenarios have been successfully implemented and validated:
+The Splunk SOC Home Lab has been deployed, and three detection scenarios have been successfully implemented and validated:
 
 - Multiple Failed Network Logons.
+- Successful Login After Multiple Failed Attempts.
 - Suspicious PowerShell Execution.
 
 Additional detection scenarios, investigations, dashboards, and technical documentation will be developed progressively.
@@ -94,5 +115,5 @@ Additional detection scenarios, investigations, dashboards, and technical docume
 
 Technical documentation, SPL detection queries, investigation reports, and screenshots are maintained in their respective project folders.
 
-Each completed detection scenario will include its detection logic, testing methodology, validation results, and supporting technical evidence.
+Each completed detection scenario includes its detection logic, testing methodology, validation results, and supporting technical evidence.
 
