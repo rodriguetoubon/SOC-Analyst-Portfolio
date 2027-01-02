@@ -40,15 +40,15 @@ These results demonstrate the detection capabilities of the laboratory rules. Su
 
 **1. SOC Security Monitoring Dashboard Overview**
 
-![SOC Dashboard Overview](Screenshots/30-soc-dashboard-overview.png)
+![SOC Dashboard Overview](../Screenshots/30-soc-dashboard-overview.png)
 
 **2. PowerShell Execution and Privilege Escalation Monitoring**
 
-![PowerShell and Privilege Monitoring](Screenshots/31-dashboard-powershell-privilege.png)
+![PowerShell and Privilege Monitoring](../Screenshots/31-dashboard-powershell-privilege.png)
 
 **3. Suspicious Outbound Network Connections**
 
-![Outbound Network Monitoring](Screenshots/32-soc-dashboard-outbound-network.png)
+![Outbound Network Monitoring](../Screenshots/32-soc-dashboard-outbound-network.png)
 
 ### Project Outcome
 
