@@ -4,13 +4,13 @@ A centralized Splunk dashboard designed to provide visibility into security even
 
 ### Dashboard Overview
 
-The dashboard consolidates five security monitoring use cases into a single interface, allowing analysts to review authentication failures, suspicious login activity, endpoint execution events, privilege group modifications, and unusual outbound network connections.
+The dashboard consolidates five security monitoring use cases into a single interface, allowing analysts to monitor authentication failures, suspicious login activity, endpoint execution events, privilege group modifications, and unusual outbound network connections.
 
-**Dashboard features:**
+**Dashboard Features:**
 - Global time range selector (Last 7 days).
 - Centralized visualization of security events.
 - Detailed event tables for investigation.
-- Process, account, host, and network activity visibility.
+- Visibility into process, account, host, and network activity.
 
 ### Monitoring Panels
 
@@ -22,34 +22,34 @@ The dashboard consolidates five security monitoring use cases into a single inte
 | 04 | Potential Privilege Escalation | Windows Event ID 4732 |
 | 05 | Suspicious Outbound Network Connections | Windows Event ID 5156 |
 
-### Observed Results
+### Detection Results and Observations
 
 During laboratory validation, the dashboard displayed:
 
-- Multiple failed authentication attempts.
+- Multiple failed Windows authentication attempts.
 - Successful authentication events following repeated failures.
 - Suspicious PowerShell execution patterns, including execution policy bypass and DownloadString keywords.
-- Modifications involving the local Administrators group.
-- Outbound network connections using non-standard destination ports.
+- Modifications involving membership in the local Administrators group.
+- Outbound network connections involving non-standard destination ports.
 
-The network monitoring panel identified outbound connections involving destination port **4444**, destination IP **1.1.1.1**, and the PowerShell process.
+The outbound network monitoring panel identified two events involving destination port **4444**, destination IP address **1.1.1.1**, and the PowerShell process.
 
-These observations represent suspicious activity identified by the laboratory detection rules. They do not independently establish malicious intent.
+These results demonstrate the detection capabilities of the laboratory rules. Suspicious activity does not, by itself, establish malicious intent.
 
-### Screenshots
+### Dashboard Screenshots
 
-Dashboard overview:
+**1. SOC Security Monitoring Dashboard Overview**
 
 ![SOC Dashboard Overview](Screenshots/30-soc-dashboard-overview.png)
 
-PowerShell and privilege escalation monitoring:
+**2. PowerShell Execution and Privilege Escalation Monitoring**
 
-![PowerShell and Privilege Monitoring](Screenshots/31-soc-dashboard-powershell-privilege.png)
+![PowerShell and Privilege Monitoring](Screenshots/31-dashboard-powershell-privilege.png)
 
-Outbound network monitoring:
+**3. Suspicious Outbound Network Connections**
 
 ![Outbound Network Monitoring](Screenshots/32-soc-dashboard-outbound-network.png)
 
 ### Project Outcome
 
-The dashboard provides a centralized monitoring interface integrating five validated detection scenarios. It demonstrates the use of Splunk Enterprise for security event monitoring, detection visualization, and initial investigation support.
+The dashboard provides a centralized security monitoring interface integrating five detection scenarios. It demonstrates practical experience with Splunk Enterprise, Windows security event monitoring, Sysmon telemetry, detection visualization, and initial security investigation.
