@@ -36,12 +36,41 @@ The lab simulates security monitoring scenarios commonly encountered in a Securi
 
 The SOC Home Lab is deployed in a virtualized environment using VMware Workstation.
 
-The architecture consists of two virtual machines:
+The environment consists of two virtual machines:
 
-- **Windows Endpoint:** Generates Windows Security Event Logs and Sysmon telemetry. The Splunk Universal Forwarder collects and forwards the logs.
-- **Ubuntu Server:** Hosts Splunk Enterprise, which ingests and indexes the logs, executes SPL detection rules, generates alerts, and provides centralized security monitoring through the SOC dashboard.
+- **Ubuntu Server:** Hosts Splunk Enterprise, responsible for log ingestion, indexing, security event analysis, detection, and alerting.
+- **Windows Endpoint:** Generates Windows Security Event Logs and Sysmon telemetry. Splunk Universal Forwarder collects and forwards these logs to the Splunk server.
 
-The architecture supports security event monitoring, detection engineering, alert management, and incident investigation.
+### Architecture Diagram
+
+![Splunk SOC Home Lab Architecture](Architecture/splunk-soc-lab-architecture.png)
+
+### Log Collection and Data Flow
+
+1. Windows Security Event Logs and Sysmon generate endpoint telemetry.
+2. Splunk Universal Forwarder collects the relevant event logs.
+3. Logs are forwarded to Ubuntu Server using TCP port `9997`.
+4. Splunk Enterprise receives and indexes the incoming events.
+5. SPL detection rules analyze the collected data and identify suspicious activities.
+6. Scheduled alerts and the SOC monitoring dashboard support security monitoring and initial investigation.
+
+### Architecture Components
+
+| Component | Role |
+|---|---|
+| VMware Workstation | Virtualization platform |
+| Ubuntu Server | Splunk Enterprise host |
+| Splunk Enterprise | SIEM, log ingestion, indexing, detection, and alerting |
+| Windows Endpoint | Monitored endpoint |
+| Sysmon | Detailed endpoint telemetry collection |
+| Splunk Universal Forwarder | Log collection and forwarding |
+| TCP 9997 | Splunk receiving port |
+
+### Monitoring and Detection Workflow
+
+The architecture supports centralized security monitoring by collecting endpoint telemetry, analyzing security events, correlating suspicious activities, and generating alerts through Splunk Enterprise.
+
+This environment provides a practical foundation for developing SOC Analyst skills in SIEM operations, detection engineering, security monitoring, and incident investigation.
 
 ## Detection Scenarios
 
