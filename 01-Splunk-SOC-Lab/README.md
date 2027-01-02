@@ -17,30 +17,32 @@ The lab simulates security monitoring scenarios commonly encountered in a Securi
 - Monitor suspicious authentication and process execution activities.
 - Configure scheduled security alerts and alert suppression.
 - Investigate suspicious events and document findings.
-- Develop practical SOC monitoring and incident response skills.
+- Build a centralized SOC monitoring dashboard.
+- Develop practical SOC monitoring and incident investigation skills.
 
 ## Technologies and Tools
 
-| **Technology**     | **Purpose**                                       |
-| ------------------ | ------------------------------------------------- |
-| Splunk Enterprise  | SIEM, log analysis, detection, and alerting       |
-| Windows            | Endpoint monitoring and security event generation |
-| Sysmon             | Detailed endpoint activity monitoring             |
-| PowerShell         | System administration, testing, and automation    |
-| Linux              | Supporting laboratory environment                 |
-| Windows Event Logs | Security event collection and investigation       |
+| Technology | Purpose |
+|---|---|
+| Splunk Enterprise | SIEM, log analysis, detection, and alerting |
+| Windows | Endpoint monitoring and security event generation |
+| Sysmon | Detailed endpoint activity monitoring |
+| PowerShell | System administration, testing, and automation |
+| Linux | Supporting laboratory environment |
+| Windows Event Logs | Security event collection and investigation |
+| SPL | Search Processing Language for detection and event correlation |
 
 ## Detection Scenarios
 
-The laboratory includes the following detection scenarios:
+The laboratory includes the following five implemented and validated detection scenarios:
 
-| **#** | **Detection Scenario**                          | **Status**              |
-| ----- | ----------------------------------------------- | ----------------------- |
-| 01    | Multiple Failed Network Logons                  | Completed and validated |
-| 02    | Successful Login After Multiple Failed Attempts | Completed and validated |
-| 03    | Suspicious PowerShell Execution                 | Completed and validated |
-| 04    | Potential Privilege Escalation                  | Completed and validated |
-| 05    | Suspicious Network Connections                  | Planned                 |
+| # | Detection Scenario | Status |
+|---|---|---|
+| 01 | Multiple Failed Network Logons | Completed and validated |
+| 02 | Successful Login After Multiple Failed Attempts | Completed and validated |
+| 03 | Suspicious PowerShell Execution | Completed and validated |
+| 04 | Potential Privilege Escalation | Completed and validated |
+| 05 | Suspicious Outbound Network Connections | Completed and validated |
 
 ## Completed Detection Scenarios
 
@@ -93,11 +95,15 @@ Implemented and validated a detection scenario focused on identifying potentiall
 - Sysmon Event ID 1 (Process Creation).
 - PowerShell process identification.
 - Analysis of suspicious command-line execution patterns.
+- Detection of execution policy bypass attempts.
+- Identification of encoded commands and hidden execution patterns.
+- Detection of DownloadString-related command-line activity.
 - Examination of process attributes and parent-child relationships.
-- Investigation of process execution details.
 - Controlled testing and detection validation.
 
 The scenario demonstrates the use of endpoint telemetry and SPL-based analysis to identify and investigate potentially suspicious PowerShell activity.
+
+**Technical documentation:** [Suspicious PowerShell Execution](Detection-Rules/03-Suspicious-PowerShell-Execution.md)
 
 ### 04 – Potential Privilege Escalation
 
@@ -122,22 +128,131 @@ A negative test involving a non-privileged local group confirmed that the detect
 
 **Technical documentation:** [Potential Privilege Escalation](Detection-Rules/04-Potential-Privilege-Escalation.md)
 
+### 05 – Suspicious Outbound Network Connections
+
+Implemented and validated a Splunk detection rule designed to identify outbound network connections using destination ports outside the established SOC Home Lab baseline.
+
+**Detection characteristics:**
+
+- Windows Filtering Platform Security Event ID 5156.
+- Outbound network connection monitoring.
+- Identification of destination ports outside the established port baseline.
+- Extraction of destination IP addresses and associated processes.
+- SPL-based filtering and event aggregation.
+- Scheduled Splunk alert execution every minute.
+- Five-minute search time range.
+- Medium severity classification.
+- Five-minute alert throttling.
+
+The detection uses the following established laboratory port baseline:
+
+`53, 67, 80, 137, 443, 5353, 5355, 8000, 9997`
+
+Any outbound connection using a destination port outside this baseline is flagged for investigation.
+
+A controlled PowerShell test was performed using:
+
+```powershell
+Test-NetConnection 1.1.1.1 -Port 4444
+```
+
+Splunk successfully identified the outbound network event and triggered the configured alert.
+
+**Observed test results:**
+
+- Destination IP: `1.1.1.1`
+- Destination port: `4444`
+- Initiating process: `powershell.exe`
+- Direction: Outbound
+- Source IP: `192.168.121.142`
+- TCP connection test: Failed
+
+The event was intentionally generated for laboratory validation and was not evidence of a malicious connection.
+
+The detection demonstrates how deviations from an established network baseline can be identified and investigated. An unusual destination port alone does not establish malicious intent.
+
+**Technical documentation:** [Suspicious Outbound Network Port Detection](Detection-Rules/05-suspicious-outbound-network-port.md)
+
+## SOC Security Monitoring Dashboard
+
+A centralized Splunk dashboard was developed to consolidate security monitoring results and provide visibility into the five detection scenarios implemented in the laboratory.
+
+The dashboard includes five monitoring panels:
+
+| Panel | Monitoring Use Case | Data Source |
+|---|---|---|
+| 01 | Failed Login Attempts | Windows Event ID 4625 |
+| 02 | Successful Login After Multiple Failed Attempts | Windows Event IDs 4625 and 4624 |
+| 03 | Suspicious PowerShell Execution | Sysmon Event ID 1 |
+| 04 | Potential Privilege Escalation | Windows Event ID 4732 |
+| 05 | Suspicious Outbound Network Connections | Windows Event ID 5156 |
+
+**Dashboard capabilities:**
+
+- Global time range selection (Last 7 days).
+- Centralized visualization of security events.
+- Authentication activity monitoring.
+- Suspicious PowerShell execution monitoring.
+- Privileged group modification monitoring.
+- Outbound network connection monitoring.
+- Detailed event tables supporting initial investigation.
+
+The dashboard provides a centralized view of the laboratory's detection results and supports initial security event investigation.
+
+**Dashboard documentation and screenshots:** [SOC Security Monitoring Dashboard](Dashboard/README.md)
+
 ## Project Status
 
-**In Progress**
+**In Progress – Five Detection Scenarios Implemented and Validated**
 
-The Splunk SOC Home Lab has been deployed, and four detection scenarios have been successfully implemented and validated:
+The Splunk SOC Home Lab has been deployed, and all five detection scenarios have been implemented and validated through controlled laboratory testing.
 
-- Multiple Failed Network Logons.
-- Successful Login After Multiple Failed Attempts.
-- Suspicious PowerShell Execution.
-- Potential Privilege Escalation.
+A centralized SOC Security Monitoring Dashboard has also been developed and configured to display the results of these detection scenarios.
 
-Additional detection scenarios, investigations, dashboards, and technical documentation will be developed progressively.
+**Completed components:**
+
+- Splunk SIEM deployment and configuration.
+- Windows Security Event Log collection.
+- Sysmon endpoint telemetry integration.
+- Five implemented and validated detection scenarios.
+- SPL detection query development and testing.
+- Scheduled alert configuration and validation.
+- Alert throttling and suppression configuration.
+- Centralized SOC monitoring dashboard.
+- Dashboard visualization and supporting screenshots.
+- Technical documentation for detection scenarios.
+
+**Next development objectives:**
+
+- Expand incident investigation exercises.
+- Develop additional detection use cases.
+- Improve dashboard monitoring and visualization.
+- Develop threat hunting scenarios.
+- Continue documenting investigation findings and technical evidence.
+
+## Skills Demonstrated
+
+This project demonstrates practical experience in:
+
+- SIEM deployment and administration.
+- Splunk Enterprise.
+- SPL query development.
+- Windows Security Event Log analysis.
+- Sysmon endpoint monitoring.
+- Security event correlation.
+- Authentication monitoring.
+- PowerShell threat detection.
+- Privilege escalation detection.
+- Network security monitoring.
+- Security alert configuration and management.
+- SOC dashboard development.
+- Security monitoring and initial incident investigation.
 
 ## Documentation and Evidence
 
 Technical documentation, SPL detection queries, investigation reports, and screenshots are maintained in their respective project folders.
 
 Each completed detection scenario includes its detection logic, testing methodology, validation results, and supporting technical evidence.
+
+The project is continuously improved through additional detection use cases, investigation exercises, and dashboard enhancements.
 
