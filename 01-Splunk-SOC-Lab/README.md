@@ -32,6 +32,17 @@ The lab simulates security monitoring scenarios commonly encountered in a Securi
 | Windows Event Logs | Security event collection and investigation |
 | SPL | Search Processing Language for detection and event correlation |
 
+## SOC Home Lab Architecture
+
+The SOC Home Lab is deployed in a virtualized environment using VMware Workstation.
+
+The architecture consists of two virtual machines:
+
+- **Windows Endpoint:** Generates Windows Security Event Logs and Sysmon telemetry. The Splunk Universal Forwarder collects and forwards the logs.
+- **Ubuntu Server:** Hosts Splunk Enterprise, which ingests and indexes the logs, executes SPL detection rules, generates alerts, and provides centralized security monitoring through the SOC dashboard.
+
+The architecture supports security event monitoring, detection engineering, alert management, and incident investigation.
+
 ## Detection Scenarios
 
 The laboratory includes the following five implemented and validated detection scenarios:
