@@ -20,7 +20,7 @@ The detection identifies outbound network events using destination ports that ar
 
 53, 67, 80, 137, 443, 5353, 5355, 8000, 9997.
 
-Port 0 is excluded from the detection and treated separately as a logging or data-quality anomaly.
+Port 0 is excluded and treated separately as a logging or data-quality anomaly.
 
 ### SPL Detection Query
 
@@ -46,6 +46,10 @@ index=main EventCode=5156 Direction="Outbound"
 - Throttling: Enabled
 - Suppression Period: 5 minutes
 
+### Alert Triggered
+
+![Suspicious outbound network port alert](../Screenshots/28-suspicious-outbound-network-port-alert.png)
+
 ## 5. Validation
 
 A controlled PowerShell test was performed:
@@ -67,6 +71,10 @@ The test generated a Windows Security Event ID 5156 that was collected and index
 
 Splunk successfully identified the destination port because it was outside the established port baseline and triggered the configured alert.
 
+### Detection Result
+
+![Suspicious outbound network port detection result](../Screenshots/29-suspicious-outbound-network-port-detection-result.png)
+
 ## 6. Investigation Conclusion
 
 The detection rule and alert mechanism were successfully validated using a controlled laboratory test.
@@ -75,8 +83,10 @@ The observed activity was intentionally generated for testing purposes and was n
 
 Event ID 5156 confirms that Windows permitted the network activity at the filtering-platform level; it does not independently establish that the TCP connection succeeded.
 
-## 7. Detection Limitation
+## 7. Detection Limitations
 
 A destination port outside the established baseline is considered suspicious and requires investigation. It does not automatically indicate malicious activity.
 
 The port baseline is specific to this laboratory environment and should be reviewed and updated as legitimate network activity changes.
+
+The current detection identifies deviations from the port baseline but does not independently establish malicious intent.
