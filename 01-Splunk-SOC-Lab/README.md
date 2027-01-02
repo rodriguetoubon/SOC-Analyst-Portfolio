@@ -43,7 +43,7 @@ The environment consists of two virtual machines:
 
 ### Architecture Diagram
 
-![Splunk SOC Home Lab Architecture](Architecture/splunk-soc-lab-architecture.png)
+![Splunk SOC Home Lab Architecture](Architecture/Splunk%20SOC%20Home%20Lab%20Architecture.png)
 
 ### Log Collection and Data Flow
 
