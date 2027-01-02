@@ -217,6 +217,7 @@ The observed PowerShell command-line indicators were reviewed against the MITRE 
 The identified command-line indicators are associated with techniques documented in MITRE ATT&CK. However, their presence during controlled laboratory testing does not establish malicious intent or confirm that an actual attack occurred.
 
 The mapping provides a framework for classifying observed behaviors and supporting future detection engineering and threat hunting activities.
+
 ---
 
 ## 6. Security Assessment
